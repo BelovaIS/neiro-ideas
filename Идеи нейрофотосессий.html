@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Идеи нейрофотосессий — Ирина Белова</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================================
+           БАЗОВЫЙ СБРОС И ПЕРЕМЕННЫЕ
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-start: #f5ede4;
+            --bg-end: #fcf8f4;
+            --card-bg: rgba(255, 252, 248, 0.85);
+            --border-light: rgba(210, 195, 185, 0.20);
+            --border-medium: rgba(180, 165, 155, 0.30);
+            --text-primary: #2d241c;
+            --text-secondary: #5a4d3e;
+            --text-light: #a08e7e;
+            --pink: #dbb8b0;
+            --pink-dark: #c9a49a;
+            --mint: #c5d5c0;
+            --mint-dark: #b3c7ad;
+            --gold-soft: #d4c5b0;
+            --shadow: rgba(180, 160, 140, 0.08);
+            --font: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font);
+            background: linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+           КАРТОЧКА
+           ============================================================ */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-light);
+            border-radius: 48px;
+            padding: 55px 50px 42px;
+            max-width: 860px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 48px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 64px rgba(180, 160, 140, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        /* ============================================================
+           ЗАГОЛОВКИ — ЖИРНЫЕ
+           ============================================================ */
+        .card h1 {
+            font-size: 40px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 10px;
+            margin-bottom: 4px;
+            font-family: var(--font);
+        }
+
+        .subtitle {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* ===== АВТОР С ФОТО ===== */
+        .author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .author-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--pink);
+            box-shadow: 0 8px 32px rgba(219, 184, 176, 0.25);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .author-photo:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 44px rgba(219, 184, 176, 0.35);
+        }
+
+        .author-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 4px;
+        }
+
+        .author-name span {
+            color: var(--pink-dark);
+            font-weight: 700;
+        }
+
+        .author-role {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+            letter-spacing: 8px;
+            margin-top: -6px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink), var(--mint));
+            margin: 0 auto 28px;
+            border-radius: 2px;
+        }
+
+        /* ============================================================
+           БЛОК С ИДЕЕЙ
+           ============================================================ */
+        .idea-box {
+            background: rgba(255, 252, 248, 0.45);
+            border: 1px solid var(--border-light);
+            border-radius: 28px;
+            padding: 38px 32px 32px;
+            margin-bottom: 32px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            border-left: 3px solid var(--pink);
+            border-right: 3px solid var(--mint);
+        }
+
+        .idea-box .label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .idea-name {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            font-family: var(--font);
+        }
+
+        .idea-desc {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 520px;
+            letter-spacing: 0.3px;
+        }
+
+        .idea-price {
+            margin-top: 14px;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--pink-dark);
+            letter-spacing: 5px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 14px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .idea-box.placeholder .idea-name {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .idea-box.placeholder .idea-desc {
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        /* ============================================================
+           КНОПКИ КАТЕГОРИЙ — жирные, с обводкой
+           ============================================================ */
+        .category-group {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 26px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-category {
+            background: transparent;
+            border: 2px solid var(--border-medium);
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font);
+            background: rgba(255, 252, 248, 0.20);
+            min-width: 150px;
+        }
+
+        .btn-category:hover {
+            border-color: var(--pink);
+            color: var(--text-primary);
+            background: rgba(219, 184, 176, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(219, 184, 176, 0.10);
+        }
+
+        .btn-category.active {
+            border-color: var(--pink);
+            color: var(--text-primary);
+            background: rgba(219, 184, 176, 0.12);
+            box-shadow: 0 4px 20px rgba(219, 184, 176, 0.08);
+        }
+
+        /* ============================================================
+           КНОПКА "НОВАЯ ИДЕЯ" — отличается цветом и обводкой
+           ============================================================ */
+        .btn-generate {
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border: none;
+            padding: 18px 52px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            font-family: var(--font);
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            box-shadow: 0 4px 24px rgba(219, 184, 176, 0.30);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 36px rgba(219, 184, 176, 0.45);
+            background: linear-gradient(135deg, var(--pink-dark), #b8988e);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 16px rgba(219, 184, 176, 0.20);
+        }
+
+        /* ============================================================
+           СЧЁТЧИК
+           ============================================================ */
+        .counter {
+            margin-top: 22px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 6px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .counter span {
+            color: var(--pink-dark);
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 16px;
+        }
+
+        /* ============================================================
+           ПОДВАЛ С СОЦСЕТЯМИ — жирные, с обводкой и цветом
+           ============================================================ */
+        .footer {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer a {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 40px;
+            border: 2px solid var(--border-medium);
+            background: rgba(255, 252, 248, 0.30);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            min-width: 130px;
+        }
+
+        .footer a:hover {
+            border-color: var(--mint);
+            color: var(--text-primary);
+            background: rgba(197, 213, 192, 0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(197, 213, 192, 0.15);
+        }
+
+        /* отдельный стиль для Telegram (можно выделить) */
+        .footer a.telegram {
+            border-color: var(--pink);
+            background: rgba(219, 184, 176, 0.06);
+        }
+
+        .footer a.telegram:hover {
+            background: rgba(219, 184, 176, 0.12);
+            border-color: var(--pink-dark);
+            box-shadow: 0 4px 20px rgba(219, 184, 176, 0.15);
+        }
+
+        /* ============================================================
+           АДАПТИВ
+           ============================================================ */
+        @media (max-width: 640px) {
+            .card {
+                padding: 32px 20px 26px;
+                border-radius: 32px;
+            }
+
+            .card h1 {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                letter-spacing: 8px;
+            }
+
+            .idea-box {
+                padding: 26px 18px 22px;
+                min-height: 160px;
+            }
+
+            .idea-name {
+                font-size: 24px;
+            }
+
+            .idea-desc {
+                font-size: 16px;
+            }
+
+            .btn-category {
+                padding: 14px 24px;
+                font-size: 13px;
+                letter-spacing: 4px;
+                min-width: 110px;
+            }
+
+            .category-group {
+                gap: 10px;
+            }
+
+            .btn-generate {
+                padding: 16px 28px;
+                font-size: 13px;
+                letter-spacing: 5px;
+                max-width: 100%;
+            }
+
+            .footer {
+                gap: 12px;
+            }
+
+            .footer a {
+                padding: 10px 20px;
+                font-size: 12px;
+                letter-spacing: 3px;
+                min-width: 100px;
+            }
+
+            .divider {
+                width: 40px;
+                margin-bottom: 22px;
+            }
+
+            .idea-price {
+                font-size: 18px;
+                letter-spacing: 4px;
+            }
+
+            .author-photo {
+                width: 110px;
+                height: 110px;
+            }
+
+            .author-name {
+                font-size: 17px;
+                letter-spacing: 3px;
+            }
+
+            .author-role {
+                font-size: 12px;
+                letter-spacing: 6px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 24px 14px 20px;
+                border-radius: 24px;
+            }
+
+            .card h1 {
+                font-size: 22px;
+                letter-spacing: 4px;
+            }
+
+            .subtitle {
+                font-size: 10px;
+                letter-spacing: 6px;
+            }
+
+            .btn-category {
+                padding: 12px 18px;
+                font-size: 11px;
+                letter-spacing: 3px;
+                min-width: 85px;
+            }
+
+            .idea-name {
+                font-size: 20px;
+            }
+
+            .idea-desc {
+                font-size: 14px;
+            }
+
+            .idea-box {
+                padding: 20px 14px 16px;
+                min-height: 140px;
+            }
+
+            .btn-generate {
+                padding: 14px 20px;
+                font-size: 11px;
+                letter-spacing: 4px;
+            }
+
+            .footer a {
+                padding: 8px 16px;
+                font-size: 10px;
+                letter-spacing: 2px;
+                min-width: 80px;
+            }
+
+            .idea-price {
+                font-size: 16px;
+                letter-spacing: 3px;
+            }
+
+            .author-photo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .author-name {
+                font-size: 15px;
+                letter-spacing: 2px;
+            }
+
+            .author-role {
+                font-size: 10px;
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         КАРТОЧКА
+         ============================================================ -->
+    <div class="card">
+        <!-- ===== ЗАГОЛОВОК ===== -->
+        <h1>Нейрофотосессии</h1>
+        <p class="subtitle">Идеи для вдохновения</p>
+
+        <!-- ===== АВТОР С ФОТО ===== -->
+        <div class="author">
+            <img src="irina.jpg" alt="Ирина Белова" class="author-photo" />
+            <div class="author-name"><span>Ирина Белова</span></div>
+            <div class="author-role">ИИ-креатор</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== БЛОК С ИДЕЕЙ ===== -->
+        <div class="idea-box placeholder" id="ideaBox">
+            <span class="label">Идея</span>
+            <div class="idea-name" id="ideaName">Выберите категорию</div>
+            <div class="idea-desc" id="ideaDesc">Нажмите на кнопку с категорией, чтобы увидеть идею</div>
+            <div class="idea-price" id="ideaPrice">от 400 ₽</div>
+        </div>
+
+        <!-- ===== КНОПКИ КАТЕГОРИЙ ===== -->
+        <div class="category-group">
+            <button class="btn-category" data-category="women">Для женщин</button>
+            <button class="btn-category" data-category="men">Для мужчин</button>
+            <button class="btn-category" data-category="children">Для детей</button>
+        </div>
+
+        <!-- ===== КНОПКА "НОВАЯ ИДЕЯ" ===== -->
+        <button class="btn-generate" id="generateBtn">Новая идея</button>
+
+        <!-- ===== СЧЁТЧИК ===== -->
+        <p class="counter">Показано идей: <span id="clickCounter">0</span></p>
+
+        <!-- ===== ПОДВАЛ С СОЦСЕТЯМИ ===== -->
+        <div class="footer">
+            <a href="https://max.ru/join/OAbeP_XuMh2g39Ta6fnfAmyj5rG_Mw5GC06pCk78l2M" target="_blank">Max</a>
+            <a href="https://vk.ru/ai_content_irina_belova" target="_blank">VK</a>
+            <a href="https://t.me/Ai_content_Irina_Belova" target="_blank" class="telegram">Telegram</a>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. БАЗА ИДЕЙ — ПО 50 НА КАЖДУЮ КАТЕГОРИЮ
+        // ============================================================
+
+        // ----- ЖЕНЩИНЫ (50 идей) -----
+        const womenIdeas = [
+            { name: 'Античная богиня', desc: 'Драпировки, золото, венки из лавра. Мягкий свет, подчёркивающий благородство и грацию.' },
+            { name: 'Футуристический шик', desc: 'Глянцевые текстуры, холодные оттенки, светящиеся линии. Дерзкий и элегантный образ.' },
+            { name: 'Ботаническая сказка', desc: 'Живые цветы, зелень, полупрозрачные ткани. Атмосфера зачарованного сада.' },
+            { name: 'Кинодива 50-х', desc: 'Черно-белая эстетика, классические кудри, винтажные платья. Старый Голливуд в кадре.' },
+            { name: 'Ледяная королева', desc: 'Холодная палитра, кристаллы, светоотражения. Сильный и независимый образ.' },
+            { name: 'Этнические мотивы', desc: 'Национальные орнаменты, природные материалы, теплая гамма. Возвращение к истокам.' },
+            { name: 'Морская глубина', desc: 'Бирюза, жемчуг, свет сквозь воду. Загадочный образ царицы морей.' },
+            { name: 'Готическая романтика', desc: 'Бархат, кружево, сумрак. Мрачная, но прекрасная эстетика.' },
+            { name: 'Небесная лазурь', desc: 'Голубые тона, облака, лёгкость. Образ парящей в небесах.' },
+            { name: 'Огненная стихия', desc: 'Тёплые оттенки, свет, энергия. Страстный и яркий образ.' },
+            { name: 'Винтажный шик', desc: 'Ретро-аксессуары, пастельные тона, элегантность прошлого века.' },
+            { name: 'Лунная соната', desc: 'Серебристый свет, ночные оттенки, таинственность. Магия лунного сияния.' },
+            { name: 'Цветочный сад', desc: 'Полевые цветы, мягкий свет, лёгкие платья. Весеннее вдохновение.' },
+            { name: 'Стеклянная гармония', desc: 'Прозрачные текстуры, отражения, чистота. Образ хрупкости и силы.' },
+            { name: 'Золотая осень', desc: 'Тёплые оттенки, листва, уют. Образ в гармонии с природой.' },
+            { name: 'Сказочная фея', desc: 'Светящиеся крылья, звёздная пыль, волшебство. Лёгкий и воздушный образ.' },
+            { name: 'Космическая принцесса', desc: 'Галактические оттенки, сияние, футуризм. Образ из далёких миров.' },
+            { name: 'Шёлковая роса', desc: 'Мягкие ткани, перламутровые оттенки, утренняя свежесть.' },
+            { name: 'Дымчатый бриз', desc: 'Туманные тона, невесомость, загадка. Образ, ускользающий как дым.' },
+            { name: 'Янтарная симфония', desc: 'Тёплые медовые оттенки, золото, мягкость. Уют и роскошь.' },
+            { name: 'Мраморная статуя', desc: 'Каменные текстуры, холодная красота, античная скульптурность.' },
+            { name: 'Акварельный сон', desc: 'Размытые цвета, мягкие переходы, воздушность. Образ как на картине.' },
+            { name: 'Багряный закат', desc: 'Тёплые красные оттенки, драматичный свет, страсть.' },
+            { name: 'Жемчужная роса', desc: 'Бело-розовые тона, сияние, нежность. Образ чистоты и света.' },
+            { name: 'Танцующая тень', desc: 'Контрасты, динамика, грация. Движение и свобода в кадре.' },
+            { name: 'Серебряный иней', desc: 'Холодные оттенки, кристаллические текстуры, зимняя сказка.' },
+            { name: 'Восточная ночь', desc: 'Яркие ткани, золото, таинственный свет. Погружение в атмосферу Востока.' },
+            { name: 'Белое безмолвие', desc: 'Минимализм, свет, чистота. Образ абсолютной гармонии.' },
+            { name: 'Карнавал красок', desc: 'Яркие цветовые решения, радость, праздник. Жизнерадостный образ.' },
+            { name: 'Природная стихия', desc: 'Земные оттенки, натуральные материалы, возвращение к природе.' },
+            { name: 'Классический портрет', desc: 'Сдержанность, элегантность, вечная красота. Вневременной образ.' },
+            { name: 'Звёздная пыль', desc: 'Мерцающие частицы, космические оттенки, магия.' },
+            { name: 'Медовый месяц', desc: 'Тёплые оттенки, уют, нежность. Образ любви и счастья.' },
+            { name: 'Хрустальный звон', desc: 'Прозрачность, лёгкость, чистота. Образ, наполненный светом.' },
+            { name: 'Сумерки богов', desc: 'Мифические образы, тайна, величие. Образ из легенд.' },
+            { name: 'Атлантида', desc: 'Морские оттенки, загадка, древняя цивилизация в кадре.' },
+            { name: 'Фарфоровая кукла', desc: 'Нежность, хрупкость, изысканность. Кукольный образ с душой.' },
+            { name: 'Золотой песок', desc: 'Тёплые оттенки, пустынные мотивы, свобода.' },
+            { name: 'Северное сияние', desc: 'Холодные оттенки, сияние, волшебство полярной ночи.' },
+            { name: 'Ренессанс', desc: 'Картинная эстетика, бархат, свет. Образ из эпохи Возрождения.' },
+            { name: 'Амазонка', desc: 'Сила, дикость, природная красота. Образ воительницы.' },
+            { name: 'Мятная свежесть', desc: 'Зелёные оттенки, лёгкость, утреннее настроение.' },
+            { name: 'Королевский двор', desc: 'Роскошь, бархат, золото. Образ королевского величия.' },
+            { name: 'Лавандовый вечер', desc: 'Фиолетовые оттенки, нежность, романтика.' },
+            { name: 'Бронзовый век', desc: 'Тёплые металлические оттенки, древность, история.' },
+            { name: 'Песочные часы', desc: 'Время, эфемерность, философская глубина.' },
+            { name: 'Сакура', desc: 'Японская эстетика, нежность, весеннее цветение.' },
+            { name: 'Шампанское настроение', desc: 'Игристость, лёгкость, праздник. Образ счастья.' },
+            { name: 'Изумрудный берег', desc: 'Зелёные оттенки, природа, гармония.' },
+            { name: 'Белая орхидея', desc: 'Изысканность, чистота, экзотическая красота.' }
+        ];
+
+        // ----- МУЖЧИНЫ (50 идей) -----
+        const menIdeas = [
+            { name: 'Маг и исследователь', desc: 'Атмосфера тайны: карты, старинные предметы, мягкий свет. Образ познающего мир.' },
+            { name: 'Повелитель стихий', desc: 'Сила природы: ветер, туман, скалы. Образ, вдохновлённый свободой.' },
+            { name: 'Современный викинг', desc: 'Кожа, мех, брутальность. Сочетание древней силы и минимализма.' },
+            { name: 'Архитектор будущего', desc: 'Четкие линии, монохром, стекло. Холодный, продуманный образ.' },
+            { name: 'Дзен-самурай', desc: 'Лаконичность, природа, тишина. Мудрость и спокойствие.' },
+            { name: 'Золотая осень', desc: 'Тёплая палитра, уют, легкая небрежность. Гармония с природой.' },
+            { name: 'Иллюзионист', desc: 'Таинственный свет, зеркала, игра теней. Человек, знающий больше.' },
+            { name: 'Пустынный воин', desc: 'Песчаные оттенки, драпировки, просторы. Образ свободы и силы.' },
+            { name: 'Стальной характер', desc: 'Металлические оттенки, чёткие формы, несгибаемость.' },
+            { name: 'Ночной дозор', desc: 'Тёмные тона, городские огни, загадка.' },
+            { name: 'Космический рейнджер', desc: 'Футуристические элементы, галактика, приключения.' },
+            { name: 'Древний воин', desc: 'Исторические мотивы, доспехи, величие.' },
+            { name: 'Морской капитан', desc: 'Морские оттенки, форма, приключения. Образ покорителя морей.' },
+            { name: 'Горный дух', desc: 'Скалистые текстуры, холод, сила. Образ, вдохновлённый горами.' },
+            { name: 'Джазовый музыкант', desc: 'Ночной клуб, музыка, стиль. Атмосфера джазового вечера.' },
+            { name: 'Средневековый рыцарь', desc: 'Доспехи, честь, романтика. Образ благородного воина.' },
+            { name: 'Теневой боец', desc: 'Контрасты света и тени, динамика, боевой дух.' },
+            { name: 'Арктический лис', desc: 'Холодные оттенки, снежные просторы, хитрость.' },
+            { name: 'Король дорог', desc: 'Автомобильная эстетика, кожа, скорость. Дерзкий образ.' },
+            { name: 'Философ', desc: 'Книги, размышления, мягкий свет. Интеллект и глубина.' },
+            { name: 'Винтажный детектив', desc: 'Плащ, шляпа, полумрак. Образ искателя правды.' },
+            { name: 'Ковбой', desc: 'Дикий запад, степь, свобода. Образ отважного всадника.' },
+            { name: 'Мастер дзен', desc: 'Минимализм, природа, гармония. Образ просветления.' },
+            { name: 'Бронзовый гигант', desc: 'Сила, мощь, древние символы.' },
+            { name: 'Эфирный странник', desc: 'Лёгкость, невесомость, космическая эстетика.' },
+            { name: 'Стеклянный небоскрёб', desc: 'Городская эстетика, холод, современность.' },
+            { name: 'Шаман', desc: 'Духовность, бубны, огонь. Образ силы природы.' },
+            { name: 'Демон ночи', desc: 'Тёмные тона, тайна, мрачная красота.' },
+            { name: 'Океанский бриз', desc: 'Морские оттенки, свобода, приключения.' },
+            { name: 'Полярный исследователь', desc: 'Холод, бескрайние просторы, мужество.' },
+            { name: 'Античный герой', desc: 'Греческие мотивы, статуарность, величие.' },
+            { name: 'Теннисист', desc: 'Спорт, динамика, энергия. Образ победителя.' },
+            { name: 'Режиссёр', desc: 'Киноатрибутика, творчество, вдохновение.' },
+            { name: 'Путешественник', desc: 'Карты, рюкзак, открытые горизонты.' },
+            { name: 'Шеф', desc: 'Кухня, страсть, мастерство. Образ творца вкуса.' },
+            { name: 'Самурай', desc: 'Меч, честь, кодекс. Путь воина.' },
+            { name: 'Урбанист', desc: 'Город, бетон, стиль. Современный житель мегаполиса.' },
+            { name: 'Хранитель леса', desc: 'Зелень, природа, защита. Образ защитника природы.' },
+            { name: 'Механический гений', desc: 'Шестерёнки, технологичность, интеллект.' },
+            { name: 'Лунный странник', desc: 'Серебристый свет, ночь, загадка.' },
+            { name: 'Вулкан', desc: 'Огненные оттенки, сила, страсть.' },
+            { name: 'Джентльмен удачи', desc: 'Классический стиль, лёгкость, обаяние.' },
+            { name: 'Багровый закат', desc: 'Драматичный свет, тёплые тона, романтика.' },
+            { name: 'Скалолаз', desc: 'Экстрим, высота, дух приключений.' },
+            { name: 'Стеклодув', desc: 'Искусство, мастерство, творчество.' },
+            { name: 'Астронавт', desc: 'Космос, скафандр, мечты о вселенной.' },
+            { name: 'Песчаный ветер', desc: 'Пустынные мотивы, движение, энергия.' },
+            { name: 'Тишина', desc: 'Медитация, покой, внутренний свет.' },
+            { name: 'Чёрный кофе', desc: 'Крепость, аромат, утренняя бодрость.' },
+            { name: 'Бесконечность', desc: 'Глубина, размышления, вселенная в кадре.' }
+        ];
+
+        // ----- ДЕТИ (50 идей) -----
+        const childrenIdeas = [
+            { name: 'Лесной эльф', desc: 'Зелёные тона, солнечные зайчики, магия. Ребёнок, верящий в чудеса.' },
+            { name: 'Маленький исследователь', desc: 'Карта, компас, рюкзак. Любопытство и открытия.' },
+            { name: 'Принцесса и дракон', desc: 'Сказочная эстетика, замки, звездная пыль.' },
+            { name: 'Космическое детство', desc: 'Галактика, звёзды, мечты о далёких мирах.' },
+            { name: 'Акварельный сон', desc: 'Мягкие размытые цвета, воздушность, облака.' },
+            { name: 'Маленький фермер', desc: 'Теплые тона, животные, уютная деревня.' },
+            { name: 'Полярное сияние', desc: 'Холодная палитра, волшебство северной ночи.' },
+            { name: 'Сказки Шахерезады', desc: 'Восточные узоры, яркие ткани, тайна.' },
+            { name: 'Морской бриз', desc: 'Море, ракушки, солнечный свет. Детство у океана.' },
+            { name: 'Воздушный шар', desc: 'Небо, лёгкость, путешествия. Мечты высоко над землёй.' },
+            { name: 'Снежная королева', desc: 'Зимние оттенки, кристаллы, сказочная атмосфера.' },
+            { name: 'Маленький волшебник', desc: 'Звёздная палочка, магия, улыбка.' },
+            { name: 'Бабочка', desc: 'Яркие крылья, цветочный луг, нежность.' },
+            { name: 'Золотой ключик', desc: 'Приключения, тайна, деревянная эстетика.' },
+            { name: 'Облачный рай', desc: 'Белые пушистые облака, лёгкость, счастье.' },
+            { name: 'Маленький шеф', desc: 'Фартук, улыбка, кулинарное творчество.' },
+            { name: 'Подводный мир', desc: 'Морские оттенки, рыбы, кораллы. Загадки океана.' },
+            { name: 'Панда', desc: 'Чёрно-белые тона, уют, милота.' },
+            { name: 'Ёлочка', desc: 'Зимние праздники, огни, радость.' },
+            { name: 'Гонщик', desc: 'Скорость, машинки, энергия.' },
+            { name: 'Радуга', desc: 'Яркие цвета, улыбка, праздник.' },
+            { name: 'Микромир', desc: 'Увеличенный мир, насекомые, природа в деталях.' },
+            { name: 'Маленький музыкант', desc: 'Инструмент, вдохновение, творчество.' },
+            { name: 'Звёздный десант', desc: 'Космические мотивы, приключения, команда.' },
+            { name: 'Лунный зайчик', desc: 'Серебристый свет, ночь, сонные грезы.' },
+            { name: 'Волшебный лес', desc: 'Грибы, эльфы, таинственный свет.' },
+            { name: 'Пингвин', desc: 'Холодные тона, забавные позы, улыбка.' },
+            { name: 'Сказочная принцесса', desc: 'Платья, блёстки, корона. Королевское детство.' },
+            { name: 'Динозавр', desc: 'Доисторические мотивы, приключения, дружба.' },
+            { name: 'Воздушный змей', desc: 'Небо, ветер, свобода. Игры на природе.' },
+            { name: 'Снеговик', desc: 'Зимние забавы, морозный румянец, радость.' },
+            { name: 'Алиса в стране чудес', desc: 'Чудеса, фантазия, яркие образы.' },
+            { name: 'Космонавт', desc: 'Скафандр, звёзды, мечты о космосе.' },
+            { name: 'Котёнок', desc: 'Пушистость, нежность, игривость.' },
+            { name: 'Золотая рыбка', desc: 'Волшебство, исполнение желаний, сказка.' },
+            { name: 'Весенняя капель', desc: 'Солнечные зайчики, цветы, пробуждение природы.' },
+            { name: 'Бравый солдатик', desc: 'Храбрость, игрушки, сражения.' },
+            { name: 'Балерина', desc: 'Танцы, лёгкость, грация.' },
+            { name: 'Пират', desc: 'Приключения, море, карта сокровищ.' },
+            { name: 'Единорог', desc: 'Радужные оттенки, волшебство, чистота.' },
+            { name: 'Маленький садовод', desc: 'Цветы, лейка, природа. Забота о растениях.' },
+            { name: 'Песочный замок', desc: 'Море, песок, фантазия. Строители на пляже.' },
+            { name: 'Солнечный зайчик', desc: 'Тёплые оттенки, улыбка, радость жизни.' },
+            { name: 'Маленький архитектор', desc: 'Кубики, строительство, творчество.' },
+            { name: 'Оленёнок', desc: 'Лес, доброта, сказочная атмосфера.' },
+            { name: 'Робот', desc: 'Футуристические мотивы, технологии, будущее.' },
+            { name: 'Лисёнок', desc: 'Рыжие оттенки, хитрость, уют.' },
+            { name: 'Фея цветов', desc: 'Цветочные лепестки, лёгкость, природа.' },
+            { name: 'Маленький художник', desc: 'Краски, мольберт, вдохновение.' },
+            { name: 'Замок из облаков', desc: 'Воздушная архитектура, грёзы, счастье.' }
+        ];
+
+        // ============================================================
+        // 2. СОБИРАЕМ ОБЪЕКТ
+        // ============================================================
+        const ideas = {
+            women: womenIdeas.map(item => ({ ...item, price: 'от 400 ₽' })),
+            men: menIdeas.map(item => ({ ...item, price: 'от 400 ₽' })),
+            children: childrenIdeas.map(item => ({ ...item, price: 'от 400 ₽' }))
+        };
+
+        // ============================================================
+        // 3. ЛОГИКА РАБОТЫ
+        // ============================================================
+        const ideaBox = document.getElementById('ideaBox');
+        const nameEl = document.getElementById('ideaName');
+        const descEl = document.getElementById('ideaDesc');
+        const priceEl = document.getElementById('ideaPrice');
+        const counterEl = document.getElementById('clickCounter');
+        const generateBtn = document.getElementById('generateBtn');
+        const categoryBtns = document.querySelectorAll('.btn-category');
+
+        let currentCategory = 'women';
+        let currentIdeas = [...ideas.women];
+        let usedIndices = [];
+        let count = 0;
+
+        function getRandomIdeaFromCategory() {
+            if (usedIndices.length >= currentIdeas.length) {
+                usedIndices = [];
+            }
+
+            const available = [];
+            for (let i = 0; i < currentIdeas.length; i++) {
+                if (!usedIndices.includes(i)) {
+                    available.push(i);
+                }
+            }
+
+            if (available.length === 0) {
+                return currentIdeas[Math.floor(Math.random() * currentIdeas.length)];
+            }
+
+            const idx = available[Math.floor(Math.random() * available.length)];
+            usedIndices.push(idx);
+            return currentIdeas[idx];
+        }
+
+        function updateIdea() {
+            const idea = getRandomIdeaFromCategory();
+
+            ideaBox.classList.remove('placeholder');
+
+            ideaBox.style.opacity = '0';
+            setTimeout(() => {
+                nameEl.textContent = idea.name;
+                descEl.textContent = idea.desc;
+                priceEl.textContent = idea.price;
+
+                count++;
+                counterEl.textContent = count;
+
+                ideaBox.style.opacity = '1';
+            }, 200);
+        }
+
+        function switchCategory(category) {
+            currentCategory = category;
+            usedIndices = [];
+
+            switch (category) {
+                case 'women':
+                    currentIdeas = [...ideas.women];
+                    break;
+                case 'men':
+                    currentIdeas = [...ideas.men];
+                    break;
+                case 'children':
+                    currentIdeas = [...ideas.children];
+                    break;
+                default:
+                    currentIdeas = [...ideas.women];
+            }
+
+            const firstIdea = currentIdeas[0];
+            ideaBox.classList.remove('placeholder');
+            nameEl.textContent = firstIdea.name;
+            descEl.textContent = firstIdea.desc;
+            priceEl.textContent = firstIdea.price;
+            usedIndices.push(0);
+
+            count++;
+            counterEl.textContent = count;
+
+            categoryBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // --- Обработчики ---
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                switchCategory(category);
+            });
+        });
+
+        generateBtn.addEventListener('click', updateIdea);
+
+        // ============================================================
+        // 4. СТАРТОВОЕ СОСТОЯНИЕ
+        // ============================================================
+        setTimeout(() => {
+            const firstIdea = ideas.women[0];
+            ideaBox.classList.remove('placeholder');
+            nameEl.textContent = firstIdea.name;
+            descEl.textContent = firstIdea.desc;
+            priceEl.textContent = firstIdea.price;
+            usedIndices.push(0);
+            count = 1;
+            counterEl.textContent = count;
+            document.querySelector('.btn-category[data-category="women"]').classList.add('active');
+        }, 100);
+    </script>
+
+</body>
+</html>
